@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ClearRows — CSV cleaner</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<header>
+<div class="brand"><span class="mark">✳</span> ClearRows <small>CSV WORKBENCH</small></div><span class="privacy">● Your data stays in your browser</span></header><main>
+<section class="intro">
+<div>
+<div class="eyebrow">A LITTLE MORE ORDER</div>
+<h1>Messy data, <em>made clear.</em></h1><p>Clean up a CSV without losing sight of what changed. Pick your fixes, review the result, then download.</p></div>
+<div class="steps"><span><b>01</b> Add a file</span><span><b>02</b> Choose fixes</span><span><b>03</b> Export</span></div></section>
+
+<p id="error" role="alert" tabindex="-1"></p>
+
+<p id="loading" role="status" hidden>Reading CSV…</p>
+
+<section id="drop" class="drop"><input aria-label="Choose CSV file" id="file" type="file" accept=".csv,text/csv" hidden>
+<div class="upload-icon">↥</div>
+<h2>Drop your CSV here</h2><p>UTF-8 · First row is the header · Up to 10 MiB</p>
+<button id="choose" class="primary">Choose CSV file</button>
+<button id="demo" class="link">Try an example →</button><small>Processed locally · Your original file is never changed</small></section>
+
+<section id="workspace" hidden>
+<div class="filebar">
+<div><span class="fileicon">▤</span><span><strong tabindex="-1" id="filename"></strong><small id="fileinfo"></small></span></div>
+<div>
+<button id="replace" class="outline">Change file</button>
+<button id="clear" class="outline">Clear data</button></div></div>
+<div class="layout">
+<aside>
+<div class="section-label">CLEANING RULES <span>01 — 04</span></div>
+<h2>Make it yours.</h2><p>Toggle rules to preview their effect. Changes are applied to a copy.</p>
+<label><input id="trim" type="checkbox" checked><span><b>Trim whitespace</b><small>Remove spaces around values</small></span></label>
+<label><input id="empty" type="checkbox" checked><span><b>Remove empty rows</b><small>Keep rows with any content</small></span></label>
+<label><input id="dedupe" type="checkbox"><span><b>Remove duplicate rows</b><small>Keep the first exact match</small></span></label>
+<label><input id="headers" type="checkbox"><span><b>Tidy column names</b><small>Trim and replace spaces with underscores</small></span></label>
+<div class="note">✳ <span><b>You're in control</b><br>Switch any rule off to undo it. Clear data removes this preview and resets the rules.</span></div></aside>
+<article>
+<div class="section-label">YOUR DATA <span>LIVE PREVIEW</span></div>
+<div class="preview-head">
+<div>
+<h2>See the difference.</h2>
+<p id="summary" role="status"></p></div>
+<button id="download" class="primary">Download clean CSV ↓</button></div>
+<div id="safety" hidden>
+
+<p id="risk"></p>
+
+<label><input type="checkbox" checked id="protect" aria-describedby="risk">Protect formula-like cells in export</label>
+</div>
+
+<div class="tabs">
+<button id="cleanTab" aria-pressed="true">Cleaned preview</button>
+<button aria-pressed="false" id="originalTab">Original</button><span id="viewcount"></span></div>
+<div class="table-wrap" role="region" aria-label="Scrollable preview" tabindex="0"><table id="table"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<p class="footnote">Showing up to 100 rows, 50 columns and 500 characters per cell. Highlights show edits. Export includes all kept rows and columns. Check for private data before sharing.</p></article></div></section>
+<footer>Made for clearer data. <span>Private by design · No account required</span></footer></main>
+<script src="csv.js"></script>
+<script src="app.js"></script></body></html>

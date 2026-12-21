@@ -1,0 +1,14 @@
+# Keep local data, exports and development files out of commits.
+*.csv
+*.tsv
+*.xls*
+*.ods
+.env
+.env.*
+*.key
+*.pem
+node_modules/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
